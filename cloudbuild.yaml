@@ -1,0 +1,18 @@
+api: text/plain
+runtime: python311
+entrypoint: gunicorn --bind :$PORT app:app
+
+env_variables:
+  FLASK_ENV: production
+  SECRET_KEY: your-secret-key-change-this
+
+automatic_scaling:
+  min_instances: 0
+  max_instances: 10
+  target_cpu_utilization: 60
+  target_concurrency: 100
+
+resources:
+  cpu: 1
+  memory_gb: 1
+  disk_size_gb: 10

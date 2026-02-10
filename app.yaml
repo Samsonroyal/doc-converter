@@ -1,0 +1,32 @@
+runtime: python311
+instance_class: F2
+automatic_scaling:
+  min_idle_instances: 0
+  max_idle_instances: 2
+  min_pending_latency: automatic
+  max_pending_latency: automatic
+
+env_variables:
+  FLASK_ENV: production
+  SECRET_KEY: your-secret-key-change-this
+  MAX_CONTENT_LENGTH: 52428800
+
+handlers:
+- url: /static
+  static_dir: static
+  secure: always
+  http_headers:
+    Access-Control-Allow-Origin: "*"
+    
+- url: /.*
+  script: auto
+  secure: always
+  
+network:
+  forwarded_ports:
+    - 5000
+
+resources:
+  cpu: 1
+  memory_gb: 0.5
+  disk_size_gb: 10
